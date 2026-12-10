@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Nanny-Home</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="register.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Same navbar as index.html -->
+    <header>
+      <div class="navbar">
+        <div class="brand border2">
+          <div class="nav-logo"><div class="logo"></div></div>
+          <div class="name">
+            <div class="company-name">
+              <p class="name1">Nanny</p>
+              <p class="name2">Wanny</p>
+            </div>
+            <div class="subtitle"><p>Care.Anytime.Anywhere.</p></div>
+          </div>
+        </div>
+        <div class="nav2" id="mainNav">
+          <a href="index.html#home" class="nav-link"><p class="border">Home</p></a>
+          <a href="index.html#services" class="nav-link"><p class="border">Services</p></a>
+          <a href="index.html#about" class="nav-link"><p class="border">About</p></a>
+          <a href="index.html#safety" class="nav-link"><p class="border">Safety</p></a>
+          <a href="index.html#faqs" class="nav-link"><p class="border">FAQs</p></a>
+          <a href="index.html#contact" class="nav-link"><p class="border">Contact</p></a>
+        </div>
+        <div class="bookNow border">
+          <a href="login.html" class="login-link"><button type="button"><i class="fa-solid fa-right-to-bracket"></i> Login</button></a>
+        </div>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="reg-page">
+      <section class="reg-card">
+        <!-- Left info panel -->
+        <aside class="reg-side">
+          <h1 id="sideTitle">Create your parent account</h1>
+          <p id="sideText">
+            Book verified nurses for home care, or trusted caregivers for
+            emergency childcare, in a few taps.
+          </p>
+          <ul class="side-points">
+            <li><i class="fa-solid fa-shield-halved"></i> Every profile is ID-verified</li>
+            <li><i class="fa-solid fa-mobile-screen"></i> Phone number confirmed with an OTP</li>
+            <li><i class="fa-solid fa-headset"></i> 24/7 support</li>
+          </ul>
+        </aside>
+
+        <!-- Form -->
+        <div class="reg-form-wrap">
+          <div class="role-tabs" role="tablist" aria-label="Account type">
+            <button type="button" class="role-tab active" data-role="parent" role="tab" aria-selected="true">
+              <i class="fa-solid fa-children"></i> I need care
+            </button>
+            <button type="button" class="role-tab" data-role="nanny" role="tab" aria-selected="false">
+              <i class="fa-solid fa-user-nurse"></i> I give care
+            </button>
+          </div>
+
+          <form id="registerForm" novalidate enctype="multipart/form-data">
+            <input type="hidden" name="role" id="role" value="parent" />
+            <input type="hidden" name="latitude" id="latitude" />
+            <input type="hidden" name="longitude" id="longitude" />
+
+            <div class="grid">
+              <div class="field">
+                <label for="fullName">Full name</label>
+                <input type="text" id="fullName" name="fullName" autocomplete="name" required />
+                <small class="error"></small>
+              </div>
+
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required />
+                <small class="error"></small>
+              </div>
+
+              <div class="field full">
+                <label for="phone">Phone number</label>
+                <div class="inline">
+                  <span class="prefix">+91</span>
+                  <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" required />
+                  <button type="button" id="sendOtpBtn" class="btn-outline">Send OTP</button>
+                </div>
+                <small class="error"></small>
+              </div>
+
+              <div class="field full otp-box" id="otpBox" hidden>
+                <label for="otp">Enter the 6-digit OTP</label>
+                <div class="inline">
+                  <input type="text" id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+                  <button type="button" id="verifyOtpBtn" class="btn-outline">Verify</button>
+                </div>
+                <small class="hint" id="otpHint"></small>
+              </div>
+
+              <div class="field">
+                <label for="password">Password</label>
+                <div class="inline pw">
+                  <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required />
+                  <button type="button" class="toggle-pw" data-target="password" aria-label="Show password">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <div class="strength"><span id="strengthBar"></span></div>
+                <small class="hint" id="strengthText">At least 8 characters, with a letter and a number</small>
+                <small class="error"></small>
+              </div>
+
+              <div class="field">
+                <label for="confirmPassword">Confirm password</label>
+                <div class="inline pw">
+                  <input type="password" id="confirmPassword" autocomplete="new-password" required />
+                  <button type="button" class="toggle-pw" data-target="confirmPassword" aria-label="Show password">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <small class="error"></small>
+              </div>
+
+              <div class="field full">
+                <label for="city">Location</label>
+                <div class="inline">
+                  <input type="text" id="city" name="city" placeholder="Area, city" autocomplete="address-level2" required />
+                  <button type="button" id="locateBtn" class="btn-outline">
+                    <i class="fa-solid fa-location-crosshairs"></i> Use my location
+                  </button>
+                </div>
+                <small class="error"></small>
+              </div>
+
+              <!-- Nanny / nurse only -->
+              <div class="nanny-only full" hidden>
+                <div class="grid">
+                  <div class="field full">
+                    <label for="serviceType">What care do you offer?</label>
+                    <select id="serviceType" name="serviceType">
+                      <option value="">Select one</option>
+                      <option value="newborn">Newborn and mother care (nurse)</option>
+                      <option value="emergency">Emergency / backup childcare</option>
+                      <option value="both">Both</option>
+                    </select>
+                    <small class="error"></small>
+                  </div>
+
+                  <div class="field">
+                    <label for="qualification">Qualification or course</label>
+                    <input type="text" id="qualification" name="qualification" placeholder="e.g. GNM, MBBS year 2" />
+                    <small class="error"></small>
+                  </div>
+
+                  <div class="field">
+                    <label for="college">College or institute</label>
+                    <input type="text" id="college" name="college" />
+                    <small class="error"></small>
+                  </div>
+
+                  <div class="field">
+                    <label for="experience">Experience (years)</label>
+                    <input type="number" id="experience" name="experience" min="0" max="50" />
+                    <small class="error"></small>
+                  </div>
+
+                  <div class="field">
+                    <label for="rate">Your rate (₹ per hour)</label>
+                    <input type="number" id="rate" name="rate" min="0" step="50" />
+                    <small class="error"></small>
+                  </div>
+
+                  <div class="field full">
+                    <label for="bio">About you</label>
+                    <textarea id="bio" name="bio" rows="3" maxlength="300" placeholder="Tell families a little about your experience"></textarea>
+                  </div>
+
+                  <div class="field full">
+                    <label for="profilePhoto">Profile photo</label>
+                    <div class="photo-row">
+                      <div class="photo-preview" id="photoPreview"><i class="fa-solid fa-user"></i></div>
+                      <label class="upload grow" for="profilePhoto">
+                        <i class="fa-solid fa-camera"></i>
+                        <span id="photoName">Choose a clear face photo (JPG, PNG or WebP, max 2 MB)</span>
+                      </label>
+                    </div>
+                    <input type="file" id="profilePhoto" name="profilePhoto" accept=".jpg,.jpeg,.png,.webp" hidden />
+                    <small class="error"></small>
+                  </div>
+
+                  <div class="field full">
+                    <label>Languages you speak</label>
+                    <div class="chips" id="languagesField">
+                      <label class="chip"><input type="checkbox" name="languages" value="English" /><span>English</span></label>
+                      <label class="chip"><input type="checkbox" name="languages" value="Hindi" /><span>Hindi</span></label>
+                      <label class="chip"><input type="checkbox" name="languages" value="Marathi" /><span>Marathi</span></label>
+                      <label class="chip"><input type="checkbox" name="languages" value="Gujarati" /><span>Gujarati</span></label>
+                      <label class="chip"><input type="checkbox" name="languages" value="Kannada" /><span>Kannada</span></label>
+                      <label class="chip"><input type="checkbox" name="languages" value="Tamil" /><span>Tamil</span></label>
+                      <label class="chip"><input type="checkbox" name="languages" value="Telugu" /><span>Telugu</span></label>
+                    </div>
+                    <small class="error"></small>
+                  </div>
+
+                  <div class="field full">
+                    <label>Days you are available</label>
+                    <div class="chips" id="daysField">
+                      <label class="chip"><input type="checkbox" name="days" value="Mon" /><span>Mon</span></label>
+                      <label class="chip"><input type="checkbox" name="days" value="Tue" /><span>Tue</span></label>
+                      <label class="chip"><input type="checkbox" name="days" value="Wed" /><span>Wed</span></label>
+                      <label class="chip"><input type="checkbox" name="days" value="Thu" /><span>Thu</span></label>
+                      <label class="chip"><input type="checkbox" name="days" value="Fri" /><span>Fri</span></label>
+                      <label class="chip"><input type="checkbox" name="days" value="Sat" /><span>Sat</span></label>
+                      <label class="chip"><input type="checkbox" name="days" value="Sun" /><span>Sun</span></label>
+                    </div>
+                    <div class="time-row">
+                      <div>
+                        <label for="availFrom">From</label>
+                        <input type="time" id="availFrom" name="availFrom" />
+                      </div>
+                      <div>
+                        <label for="availTo">To</label>
+                        <input type="time" id="availTo" name="availTo" />
+                      </div>
+                    </div>
+                    <small class="error"></small>
+                  </div>
+
+                  <div class="field full sub-head"><strong>Emergency contact</strong></div>
+
+                  <div class="field">
+                    <label for="emergencyName">Contact name</label>
+                    <input type="text" id="emergencyName" name="emergencyName" autocomplete="off" />
+                    <small class="error"></small>
+                  </div>
+
+                  <div class="field">
+                    <label for="emergencyRelation">Relationship</label>
+                    <input type="text" id="emergencyRelation" name="emergencyRelation" placeholder="e.g. Mother, Brother" />
+                    <small class="error"></small>
+                  </div>
+
+                  <div class="field full">
+                    <label for="emergencyPhone">Contact phone number</label>
+                    <div class="inline">
+                      <span class="prefix">+91</span>
+                      <input type="tel" id="emergencyPhone" name="emergencyPhone" inputmode="numeric" maxlength="10" />
+                    </div>
+                    <small class="error"></small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Aadhaar upload (both roles) -->
+              <div class="field full">
+                <label for="aadhaar">Upload Aadhaar card</label>
+                <label class="upload" for="aadhaar">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  <span id="fileName">Choose a JPG, PNG or PDF (max 5 MB)</span>
+                </label>
+                <input type="file" id="aadhaar" name="aadhaar" accept=".jpg,.jpeg,.png,.pdf" hidden />
+                <small class="error"></small>
+              </div>
+
+              <div class="field full">
+                <label class="check">
+                  <input type="checkbox" id="terms" required />
+                  <span>I agree to the <a href="#" data-doc="terms">Terms</a> and <a href="#" data-doc="privacy">Privacy Policy</a></span>
+                </label>
+                <small class="error"></small>
+              </div>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn-primary" disabled>
+              <i class="fa-solid fa-user-plus"></i> Create account
+            </button>
+            <p class="form-note" id="formNote">Verify your phone number to continue.</p>
+            <p class="switch">Already registered? <a href="login.html">Log in</a></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+        <dialog id="termsDialog" aria-labelledby="termsTitle">
+      <div class="dlg-head">
+        <h2 id="termsTitle">Terms and Privacy</h2>
+        <button type="button" id="dlgClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="dlg-body">
+        <section id="doc-terms">
+          <h3>Terms of use</h3>
+          <p>This is placeholder text. Replace it with your final terms before launch.</p>
+          <p>1. You must give accurate information when you register, including your ID document.</p>
+          <p>2. Caregivers must behave professionally and follow the safety rules shown on the platform.</p>
+          <p>3. Bookings, cancellations and payments follow the rules shown at the time of booking.</p>
+        </section>
+        <section id="doc-privacy">
+          <h3>Privacy policy</h3>
+          <p>This is placeholder text. Replace it with your final privacy policy before launch.</p>
+          <p>1. We collect your name, contact details, location and ID document to verify your account.</p>
+          <p>2. Your ID document is used only for verification and is not shown to other users.</p>
+          <p>3. You can ask us to delete your account and data at any time.</p>
+        </section>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn-outline" id="dlgDecline">Close</button>
+        <button type="button" class="btn-primary dlg-agree" id="dlgAgree">I agree</button>
+      </div>
+    </dialog>
+
+    <script src="main.js"></script>
+    <script src="register.js"></script>
+  </body>
+</html>
